@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #fffbe6;
+  --foreground: #2d2a1e;
+  --card: #fffef5;
+  --card-foreground: #2d2a1e;
+  --popover: #fffef5;
+  --popover-foreground: #2d2a1e;
+  --primary: #bfa14a;
+  --primary-foreground: #fffbe6;
+  --secondary: #f7ecd0;
+  --secondary-foreground: #5a4e2e;
+  --muted: #f3edd8;
+  --muted-foreground: #7a6e4e;
+  --accent: #d4b85a;
+  --accent-foreground: #2d2a1e;
+  --destructive: #c0392b;
+  --destructive-foreground: #fff;
+  --border: #e6d9a6;
+  --input: #e6d9a6;
+  --ring: #bfa14a;
+  --chart-1: #bfa14a;
+  --chart-2: #d4b85a;
+  --chart-3: #8b7332;
+  --chart-4: #e6d9a6;
+  --chart-5: #5a4e2e;
+  --radius: 0.75rem;
+  --gold-start: #bfa14a;
+  --gold-end: #f7ecd0;
+}
+
+.dark {
+  --background: #1a1708;
+  --foreground: #f7ecd0;
+  --card: #2d2a1e;
+  --card-foreground: #f7ecd0;
+  --popover: #2d2a1e;
+  --popover-foreground: #f7ecd0;
+  --primary: #d4b85a;
+  --primary-foreground: #1a1708;
+  --secondary: #3d3520;
+  --secondary-foreground: #f7ecd0;
+  --muted: #3d3520;
+  --muted-foreground: #b0a070;
+  --accent: #bfa14a;
+  --accent-foreground: #f7ecd0;
+  --destructive: #e74c3c;
+  --destructive-foreground: #fff;
+  --border: #4a4030;
+  --input: #4a4030;
+  --ring: #d4b85a;
+}
+
+@theme inline {
+  --font-sans: 'Montserrat', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-gold-start: var(--gold-start);
+  --color-gold-end: var(--gold-end);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Gold gradient text utility */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #bfa14a 0%, #d4b85a 50%, #bfa14a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gold gradient button */
+.btn-gold {
+  background: linear-gradient(90deg, #bfa14a 0%, #d4b85a 50%, #bfa14a 100%);
+  background-size: 200% auto;
+  transition: background-position 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-gold:hover {
+  background-position: right center;
+  box-shadow: 0 4px 20px rgba(191, 161, 74, 0.4);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
